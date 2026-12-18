@@ -1,10 +1,11 @@
 import { Link } from "react-router";
-import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ClipboardCheck, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { PrintButton } from "@/components/print-button";
 import { useI18n, type LocalizedProject } from "@/i18n";
+import { qaPageHref } from "@/lib/content";
 
 export function ResumePage() {
   const { certifications, committees, profile, projects, skillGroups, t } =
@@ -111,6 +112,16 @@ export function ResumePage() {
             <Button
               size="sm"
               variant="outline"
+              render={<Link to={qaPageHref} />}
+              nativeButton={false}
+              className="border-hairline-strong"
+            >
+              <ClipboardCheck data-icon="inline-start" aria-hidden="true" />
+              {t("qa.openQaProject")}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
               render={<a href={`mailto:${profile.email}`} />}
               nativeButton={false}
               className="border-hairline-strong"
@@ -154,6 +165,12 @@ export function ResumePage() {
             </span>
             <span className="text-faint"> · </span>
             {t("resume.gpa")} {profile.gpa}
+          </p>
+          <p className="mt-1 text-[0.74rem] leading-relaxed text-subtle">
+            <span className="font-mono text-[0.6rem] tracking-[0.12em] text-faint uppercase">
+              {t("resume.coursework")}
+            </span>{" "}
+            {profile.coursework}
           </p>
         </Section>
 

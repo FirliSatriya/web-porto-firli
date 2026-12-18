@@ -18,6 +18,24 @@ import {
   type GalleryItem,
 } from "@/lib/gallery";
 import {
+  qaCases as qaCasesSource,
+  qaDefects as qaDefectsSource,
+  qaEnvironment,
+  qaMetrics as qaMetricsSource,
+  qaPhases as qaPhasesSource,
+  qaScenarios as qaScenariosSource,
+  qaScopeIn,
+  qaScopeOut,
+  qaSeverityLegend as qaSeveritySource,
+  qaTools,
+  type QaCase,
+  type QaDefect,
+  type QaMetric,
+  type QaPhase,
+  type QaScenario,
+  type QaSeverityNote,
+} from "@/lib/qa";
+import {
   certificationCopyId,
   committeesId,
   galleryCopyId,
@@ -25,6 +43,8 @@ import {
   pipelineStepsId,
   profileId,
   projectCopyId,
+  qaCopyId,
+  qaCopyLabelsId,
   skillGroupCopyId,
   systemCopyId,
 } from "./content-id";
@@ -39,10 +59,14 @@ export type ProfileContent = {
   credential: string;
   title: string;
   resumeTitle: string;
+  /** QA-targeted header line for the manual testing project. */
+  qaTitle: string;
   availability: string;
   headline: string;
   bio: string;
   summary: string;
+  /** QA-targeted summary used on /qa and in the printed PDF. */
+  qaSummary: string;
   email: string;
   phone: string;
   phoneHref: string;
@@ -55,6 +79,8 @@ export type ProfileContent = {
   degree: string;
   gpa: string;
   educationPeriod: string;
+  /** Testing-relevant coursework, surfaced on the résumé under Education. */
+  coursework: string;
   languages: string[];
 };
 
@@ -82,9 +108,22 @@ export type CertificationContent = {
   tone: Tone;
 };
 
-export type ProjectFilterKey = "flagship" | "frontend" | "data" | "store";
+export type ProjectFilterKey = "flagship" | "frontend" | "data" | "store" | "qa";
 
 export type LocalizedProject = Project & { filterKeys: ProjectFilterKey[] };
+
+export type QaContent = {
+  metrics: QaMetric[];
+  phases: QaPhase[];
+  scenarios: QaScenario[];
+  cases: QaCase[];
+  defects: QaDefect[];
+  severity: QaSeverityNote[];
+  environment: string;
+  scopeIn: string[];
+  scopeOut: string[];
+  tools: string[];
+};
 
 export type I18nValue = {
   lang: Lang;
@@ -100,6 +139,7 @@ export type I18nValue = {
   committees: CommitteeEntry[];
   gallery: GalleryItem[];
   pipelineSteps: string[];
+  qa: QaContent;
 };
 
 const STORAGE_KEY = "firli-lang";
@@ -139,6 +179,15 @@ function projectFilterKeys(project: Project): ProjectFilterKey[] {
     )
   ) {
     keys.push("data");
+  }
+  if (
+    project.tags.some((tag) =>
+      ["Manual Testing", "Test Case Design", "Regression Testing"].includes(
+        tag,
+      ),
+    )
+  ) {
+    keys.push("qa");
   }
   if (
     project.role.includes("Front-End") ||
@@ -220,6 +269,8 @@ function buildContent(lang: Lang) {
     ? pipelineStepsId
     : ["pairwise", "consistency", "weights", "SAW rank"];
 
+  const qa: QaContent = buildQaContent(lang);
+
   return {
     profile,
     navLinks,
@@ -230,6 +281,43 @@ function buildContent(lang: Lang) {
     committees,
     gallery,
     pipelineSteps,
+    qa,
+  };
+}
+
+/** English copy lives in `src/lib/qa.ts`; only the overrides are here. */
+function buildQaContent(lang: Lang): QaContent {
+  const isId = lang === "id";
+
+  return {
+    metrics: qaMetricsSource.map((metric) => {
+      const copy = isId ? qaCopyId.metrics[metric.label] : undefined;
+      return copy ? { ...metric, ...copy } : { ...metric };
+    }),
+    phases: qaPhasesSource.map((phase) => {
+      const copy = isId ? qaCopyId.phases[phase.id] : undefined;
+      return copy ? { ...phase, ...copy } : { ...phase };
+    }),
+    scenarios: qaScenariosSource.map((scenario) => {
+      const copy = isId ? qaCopyId.scenarios[scenario.id] : undefined;
+      return copy ? { ...scenario, ...copy } : { ...scenario };
+    }),
+    cases: qaCasesSource.map((item) => {
+      const copy = isId ? qaCopyId.cases[item.id] : undefined;
+      return copy ? { ...item, ...copy } : { ...item };
+    }),
+    defects: qaDefectsSource.map((defect) => {
+      const copy = isId ? qaCopyId.defects[defect.id] : undefined;
+      return copy ? { ...defect, ...copy } : { ...defect };
+    }),
+    severity: qaSeveritySource.map((note) => {
+      const copy = isId ? qaCopyId.severity[note.id] : undefined;
+      return copy ? { ...note, ...copy } : { ...note };
+    }),
+    environment: isId ? qaCopyLabelsId.environment : qaEnvironment,
+    scopeIn: isId ? qaCopyLabelsId.scopeIn : qaScopeIn,
+    scopeOut: isId ? qaCopyLabelsId.scopeOut : qaScopeOut,
+    tools: isId ? qaCopyLabelsId.tools : qaTools,
   };
 }
 

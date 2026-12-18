@@ -12,6 +12,9 @@ const GalleryPage = React.lazy(() =>
 const ResumePage = React.lazy(() =>
   import("@/pages/resume").then((module) => ({ default: module.ResumePage })),
 );
+const QaPage = React.lazy(() =>
+  import("@/pages/qa").then((module) => ({ default: module.QaPage })),
+);
 
 export function App() {
   return (
@@ -32,6 +35,14 @@ export function App() {
             element={
               <React.Suspense fallback={null}>
                 <ResumePage />
+              </React.Suspense>
+            }
+          />
+          <Route
+            path="qa"
+            element={
+              <React.Suspense fallback={null}>
+                <QaPage />
               </React.Suspense>
             }
           />

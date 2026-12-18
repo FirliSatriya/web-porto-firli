@@ -10,6 +10,8 @@ import {
   Cpu,
   Store,
   Camera,
+  Bug,
+  ListChecks,
 } from "lucide-react";
 
 import { useI18n } from "@/i18n";
@@ -45,6 +47,8 @@ const ICONS = {
   store: Store,
   capture: Camera,
   qr: QrCode,
+  defect: Bug,
+  testcase: ListChecks,
 } as const;
 
 export function Systems() {

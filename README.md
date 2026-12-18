@@ -26,13 +26,14 @@ Open the printed URL (default [http://localhost:5173](http://localhost:5173)).
 ```
 index.html              shell, theme boot script
 src/main.tsx            entry point (imports src/index.css)
-src/app.tsx             routes: /, /gallery, /resume, *
+src/app.tsx             routes: /, /gallery, /resume, /qa, *
 src/index.css           design tokens, keyframes, utilities, print rules
 src/pages/              one component per route
 src/components/         shell, chrome and section components
 src/lib/content.ts      copy and data for the landing page
 src/lib/gallery.ts      gallery records
-public/gallery/         gallery artwork (placeholder SVGs)
+src/lib/qa.ts           manual QA testing project records (scenarios, cases, defects)
+public/gallery/         gallery artwork (AEC event photos)
 ```
 
 ## Theming
@@ -48,6 +49,18 @@ before first paint to avoid a flash.
 `/gallery` is a CSS-columns masonry wall with a dialog lightbox. Artwork lives in
 `public/gallery/` and is described in `src/lib/gallery.ts`; swap the files and
 update the matching record to replace a frame.
+
+## QA manual testing project
+
+`/qa` is the manual QA testing project for FIRELLE POS: run summary, testing
+workflow, scenarios, sample test cases, the defect log, and the
+environment/scope block. All of it is driven by `src/lib/qa.ts`, with
+Indonesian copy in `src/i18n/content-id.ts`. Keep the numbers aligned with the
+`qa-manual-testing` project in `src/lib/content.ts` (54 cases, 87% pass rate, 9
+defects) — the card, the page and the printed PDF read from the same figures.
+
+The page reuses the résumé's `.resume-sheet` print rules, so "Print / Save as
+PDF" produces a clean A4 report with the site chrome stripped.
 
 ## Deploy
 

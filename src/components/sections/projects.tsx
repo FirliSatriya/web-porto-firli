@@ -43,6 +43,7 @@ const TONE_LINE: Record<Tone, string> = {
 
 const FILTERS = [
   { value: "all", labelKey: "projects.allWork" },
+  { value: "qa", labelKey: "projects.qa" },
   { value: "flagship", labelKey: "projects.flagship" },
   { value: "frontend", labelKey: "projects.frontend" },
   { value: "data", labelKey: "projects.data" },
@@ -172,7 +173,7 @@ function ProjectCard({
 }) {
   const { t } = useI18n();
   const flagship = project.flagship && density === "comfortable";
-  const live = Boolean(project.liveUrl);
+  const clickable = Boolean(project.liveUrl);
 
   // A missing preview falls back to the committed cover artwork.
   const [coverFailed, setCoverFailed] = React.useState(false);
@@ -183,6 +184,8 @@ function ProjectCard({
       : cover.src
     : null;
 
+  const linkLabel = t("projects.openLive", { title: project.title });
+
   return (
     <motion.article
       layout
@@ -190,18 +193,16 @@ function ProjectCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative flex flex-col overflow-hidden panel rounded-2xl transition-colors duration-300 ${
-        live ? "hover:border-hairline-strong focus-within:border-hairline-strong" : "hover:border-hairline-strong"
-      } ${TONE_GLOW[project.tone]} ${
+      className={`group relative flex flex-col overflow-hidden panel rounded-2xl transition-colors duration-300 hover:border-hairline-strong focus-within:border-hairline-strong ${TONE_GLOW[project.tone]} ${
         density === "compact" ? "sm:flex-row sm:items-center sm:gap-5" : ""
       }`}
     >
-      {live ? (
+      {clickable ? (
         <a
           href={project.liveUrl}
           target="_blank"
           rel="noreferrer noopener"
-          aria-label={t("projects.openLive", { title: project.title })}
+          aria-label={linkLabel}
           className="absolute inset-0 z-10 rounded-2xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         />
       ) : null}
@@ -265,7 +266,7 @@ function ProjectCard({
             </p>
           </div>
 
-          {live ? (
+          {clickable ? (
             <span
               className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl border border-hairline bg-surface ${TONE_TEXT[project.tone]} transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-focus-within:-translate-y-0.5 group-focus-within:translate-x-0.5`}
               aria-hidden="true"
@@ -315,7 +316,7 @@ function ProjectCard({
             </span>
           ) : null}
 
-          {live ? (
+          {clickable ? (
             <span className="ml-auto inline-flex items-center gap-1 font-mono text-[0.6rem] text-subtle transition-colors group-hover:text-foreground">
               {t("projects.liveDemo")}
               <ArrowUpRight className="size-2.5" aria-hidden="true" />

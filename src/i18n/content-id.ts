@@ -9,14 +9,20 @@ import type { SkillGroupId } from "@/lib/content";
 
 export const profileId = {
   title: "Engineer Informatika Terapan & Data Scientist Bersertifikat BNSP",
-  resumeTitle: "Desainer UI/UX | Pengembang Front-End | Operasi Data AI",
-  availability: "Terbuka untuk peran Front-End & UI/UX",
+  resumeTitle: "Quality Assurance & Fullstack Developer",
+  qaTitle:
+    "QA Manual Tester | Pengujian Fungsional & Regresi | Dokumentasi Defect",
+  availability: "Terbuka untuk peran QA Manual Testing & Front-End",
   headline:
     "Mengubah Alur Kerja & Data yang Rumit menjadi Antarmuka yang Mulus",
   bio: "Hai, saya Firli Satriya Putri, S.Tr.Kom. Lulusan Informatika Terapan Universitas Airlangga dan Data Scientist Bersertifikat BNSP. Berpengalaman merombak antarmuka HRIS enterprise serta mengirim fitur baru di BASARNAS, juga berkontribusi pada desain UI/UX dan operasi kualitas data di Telkom Indonesia.",
   summary:
     "Lulusan Teknik Informatika Universitas Airlangga (S.Tr.Kom, IPK 3,43/4,00) dengan pengalaman langsung di desain UI/UX, pengembangan web front-end, operasi data AI, dan koordinasi program lapangan berskala besar. Rekam jejak dalam membangun design system Figma terstandar, mengembangkan aplikasi web responsif (React.js, TypeScript, Tailwind CSS, WebRTC), menjalankan anotasi ground truth dan penjaminan kualitas model, serta memimpin operasi digital lintas pemangku kepentingan.",
+  qaSummary:
+    "Lulusan Informatika Terapan Universitas Airlangga (S.Tr.Kom, IPK 3,43/4,00) dengan pengalaman kerja kualitas pada aplikasi web dan sistem AI. Menempuh mata kuliah Pengujian Perangkat Lunak yang mencakup SDLC/STLC, perancangan skenario dan test case, serta pelaporan defect; memvalidasi keluaran model OCR dan CCTV terhadap benchmark manual di Telkom Indonesia; serta memverifikasi fitur absensi QR dan pengajuan cuti secara manual sebelum handoff di BASARNAS. Mendokumentasikan defect yang dapat direproduksi lengkap dengan severity dan priority, melakukan retest atas perbaikan, lalu menjalankan ulang suite regresi sebelum menyatakan build selesai.",
   degree: "Sarjana Terapan Teknik Informatika",
+  coursework:
+    "Pengujian Perangkat Lunak (manual testing — perancangan skenario & test case, STLC, pelaporan defect) · Rekayasa Perangkat Lunak · Sistem Basis Data · Interaksi Manusia dan Komputer",
   languages: [
     "Bahasa Indonesia (Penutur asli)",
     "Inggris (Menengah — Mahir dalam konteks kerja)",
@@ -180,10 +186,43 @@ export const projectCopyId: Record<string, ProjectCopy> = {
       ],
     },
   },
+  "qa-manual-testing": {
+    title: "QA Manual Testing — FIRELLE POS",
+    org: "Portofolio QA Mandiri",
+    tagline: "Test plan, 54 test case, dan 9 defect atas POS yang live",
+    summary:
+      "Project QA manual testing yang dibangun di atas FIRELLE, sistem point-of-sale butik yang saya kembangkan sendiri dan demo live-nya masih berjalan. Requirement dipecah menjadi skenario pengujian, dieksekusi kasus per kasus di Chrome, Firefox, dan Edge, lalu setiap kegagalan dicatat dengan langkah reproduksi, severity, dan priority sebelum di-retest setelah perbaikan dan disapu ulang dalam pass regresi.",
+    role: "QA Manual Tester",
+    metrics: [
+      { label: "Test case", value: "54" },
+      { label: "Defect dicatat", value: "9" },
+      { label: "Pass rate", value: "87%" },
+    ],
+    coverAlt:
+      "Karya sampul project QA manual testing: lembar test case berdampingan dengan kartu defect dan bilah pass rate.",
+    resume: {
+      period: "2026",
+      bullets: [
+        "Menyusun test plan dan 54 test case manual di 6 area fungsional sebuah sistem point-of-sale yang live.",
+        "Mencatat 9 defect dengan langkah reproduksi, severity, dan priority, lalu me-retest setiap perbaikan dan menjalankan suite regresi sebelum sign-off.",
+        "Melaporkan ringkasan berisi pass rate, defect density, dan catatan risiko terbuka per rilis.",
+      ],
+    },
+  },
 };
 
 /** Keyed by the system icon, which is unique per entry. */
 export const systemCopyId: Record<string, { title: string; detail: string }> = {
+  defect: {
+    title: "Loop defect yang dapat diaudit",
+    detail:
+      "Setiap defect membawa langkah reproduksi, ekspektasi versus aktual, severity, dan priority. Perbaikan baru ditutup setelah retest, dan seluruh suite 54 kasus disapu ulang sebelum build dinyatakan selesai.",
+  },
+  testcase: {
+    title: "Test case sebelum test run",
+    detail:
+      "Requirement dipecah menjadi skenario lebih dulu, lalu menjadi kasus dengan precondition yang eksplisit. Kasus batas dan kasus negatif ditulis berdampingan dengan happy path, sehingga run yang lulus benar-benar bermakna.",
+  },
   algorithm: {
     title: "Peringkat AHP → SAW yang dapat diaudit",
     detail:
@@ -220,6 +259,10 @@ export const skillGroupCopyId: Record<
   SkillGroupId,
   { label: string; blurb: string }
 > = {
+  qa: {
+    label: "QA & Testing",
+    blurb: "Pengujian manual yang berakhir pada jejak defect yang dapat diaudit",
+  },
   frontend: {
     label: "Front-End",
     blurb: "Antarmuka yang tetap cepat dengan data nyata",
@@ -425,4 +468,282 @@ export const galleryCopyId: Record<
     note: "Spesimen yang memainkan ketebalan huruf melawan kisi dua belas kolom, digambar untuk cetak, bukan untuk feed.",
     alt: "Poster tipografi terbalik dengan huruf FK besar, garis aturan, dan batang teks bertumpuk.",
   },
+};
+
+/**
+ * Indonesian copy for the manual QA testing project at /qa. Keyed by id so the
+ * page and the source data can never fall out of order.
+ */
+type QaScenarioCopyId = {
+  label?: string;
+  detail?: string;
+};
+
+type QaCaseCopyId = {
+  title?: string;
+  preconditions?: string;
+  steps?: string[];
+  expected?: string;
+  actual?: string;
+};
+
+export const qaCopyId = {
+  metrics: {
+    "Test cases executed": {
+      label: "Test case dieksekusi",
+      hint: "6 area fungsional",
+    },
+    "Passed on first run": {
+      label: "Lulus pada run pertama",
+      hint: "Pass rate 87%",
+    },
+    "Defects logged": {
+      label: "Defect dicatat",
+      hint: "7 diperbaiki · 2 terbuka",
+    },
+    "Browsers covered": {
+      label: "Browser tercakup",
+      hint: "Chrome · Firefox · Edge",
+    },
+  } as Record<string, { label: string; hint: string }>,
+  phases: {
+    analysis: {
+      label: "Analisis requirement",
+      artefact: "requirement → kriteria yang dapat diuji",
+    },
+    scenario: { label: "Skenario pengujian", artefact: "TS-01 … TS-06" },
+    case: {
+      label: "Perancangan test case",
+      artefact: "54 kasus dengan precondition",
+    },
+    execution: { label: "Eksekusi", artefact: "run log per build" },
+    defect: { label: "Pelaporan defect", artefact: "DEF-01 … DEF-09" },
+    retest: { label: "Retest", artefact: "perbaikan terverifikasi atau dibuka lagi" },
+    regression: { label: "Regresi", artefact: "sapu ulang seluruh 54 kasus" },
+    report: { label: "Laporan ringkasan", artefact: "pass rate · risiko terbuka" },
+  } as Record<string, { label: string; artefact?: string }>,
+  scenarios: {
+    "TS-01": {
+      label: "Autentikasi & sesi",
+      detail:
+        "Kredensial valid, tidak valid, dan kosong; akun demo terkunci; sesi kedaluwarsa setelah 30 menit menganggur; logout menghapus token tersimpan. Sesi kedaluwarsa sempat gagal tanpa pesan (DEF-07).",
+    },
+    "TS-02": {
+      label: "Manajemen produk",
+      detail:
+        "Buat, ubah, dan arsipkan produk; field wajib; penolakan SKU duplikat; batas ukuran gambar; produk terarsip keluar dari katalog. Batas gambar awalnya tidak ditegakkan (DEF-05).",
+    },
+    "TS-03": {
+      label: "Katalog & pencarian",
+      detail:
+        "Pencarian kata kunci, keadaan hasil kosong, batas filter harga. Pencarian masih menampilkan produk terhapus sampai halaman dimuat ulang (DEF-02).",
+    },
+    "TS-04": {
+      label: "Keranjang & checkout",
+      detail:
+        "Tambah dan hapus item, batas kuantitas (0, 1, stok maksimum), penerapan diskon, alur tiga langkah, navigasi mundur mempertahankan keranjang. DEF-01 diperbaiki, DEF-03 masih terbuka.",
+    },
+    "TS-05": {
+      label: "Catatan transaksi",
+      detail:
+        "Checkout yang selesai muncul satu kali di daftar catatan dengan nominal yang benar-benar ditagih; batas filter tanggal di tengah malam. Filter tanggal melewatkan catatan hari ini (DEF-06).",
+    },
+    "TS-06": {
+      label: "Validasi input",
+      detail:
+        "Field numerik menolak huruf dan nilai negatif; string melebihi panjang terpotong tanpa merusak tata letak; teks galat tampil di samping field.",
+    },
+  } as Record<string, QaScenarioCopyId>,
+  cases: {
+    "TC-04-02": {
+      title: "Kuantitas tidak boleh turun ke nol",
+      preconditions:
+        "Sudah masuk ke akun demo dengan satu item di keranjang.",
+      steps: [
+        "Buka keranjang dan fokuskan field kuantitas item pertama.",
+        "Kosongkan nilainya lalu ketik 0.",
+        "Konfirmasi keranjang.",
+      ],
+      expected:
+        "Field menolak 0 dan menampilkan “Kuantitas minimum 1”; keranjang tetap berisi satu unit.",
+      actual:
+        "Run pertama menerima 0 dan menyimpan transaksi bernilai nol (DEF-01). Setelah perbaikan, retest menolak 0 dan mempertahankan satu unit.",
+    },
+    "TC-03-05": {
+      title: "Produk terarsip keluar dari hasil pencarian",
+      preconditions:
+        "Ada produk bernama “Tote Bag” yang terdaftar di pencarian.",
+      steps: [
+        "Arsipkan “Tote Bag” dari manajemen produk.",
+        "Kembali ke katalog tanpa memuat ulang halaman.",
+        "Cari “tote”.",
+      ],
+      expected: "Daftar hasil kosong dan keadaan kosong ditampilkan.",
+      actual:
+        "Produk terarsip tetap ada di daftar sampai halaman dimuat ulang (DEF-02).",
+    },
+    "TC-04-07": {
+      title: "Diskon bertahan setelah kuantitas diubah",
+      preconditions: "Diskon keranjang 10% sudah diterapkan pada dua item.",
+      steps: [
+        "Naikkan kuantitas item pertama menjadi 3.",
+        "Baca total pesanan.",
+        "Bandingkan dengan perhitungan manual.",
+      ],
+      expected: "Diskon dihitung ulang atas subtotal baru.",
+      actual:
+        "Total mengabaikan diskon setelah kuantitas diubah (DEF-03, masih terbuka).",
+    },
+    "TC-05-01": {
+      title: "Checkout selesai muncul tepat satu kali",
+      preconditions: "Daftar transaksi masih kosong.",
+      steps: [
+        "Selesaikan checkout untuk satu item.",
+        "Buka catatan transaksi.",
+        "Muat ulang halaman.",
+      ],
+      expected: "Satu catatan, dengan nominal yang ditagih.",
+      actual: "Satu catatan, nominal benar, tidak ada duplikat setelah muat ulang.",
+    },
+    "TC-02-06": {
+      title: "SKU duplikat ditolak dengan pesan yang terbaca",
+      preconditions: "Sudah ada produk dengan SKU “TOTE-01”.",
+      steps: [
+        "Buka manajemen produk dan mulai produk baru.",
+        "Isi semua field wajib, lalu setel SKU ke “TOTE-01”.",
+        "Simpan dan baca galat yang muncul.",
+      ],
+      expected:
+        "Penyimpanan ditolak dan pesan level-field menyebut SKU yang berkonflik.",
+      actual:
+        "Ditolak pada run pertama dengan pesan menempel di field SKU; tidak ada baris duplikat yang masuk katalog.",
+    },
+    "TC-01-05": {
+      title: "Sesi menganggur kedaluwarsa dan kembali ke login",
+      preconditions: "Sudah masuk ke akun demo pada build normal.",
+      steps: [
+        "Biarkan tab tanpa aktivitas selama 31 menit.",
+        "Klik salah satu menu.",
+        "Periksa alamat dan halaman yang tampil.",
+      ],
+      expected:
+        "Aplikasi mengarahkan ke login dengan pemberitahuan “sesi berakhir”, bukan gagal diam-diam.",
+      actual:
+        "Run pertama tetap di halaman dan melempar galat generik (DEF-07). Setelah perbaikan, retest mengarahkan dengan pemberitahuan.",
+    },
+  } as Record<string, QaCaseCopyId>,
+  defects: {
+    "DEF-01": {
+      title:
+        "Checkout menerima kuantitas 0 dan menyimpan transaksi bernilai nol",
+      steps: [
+        "Tambahkan produk apa pun ke keranjang.",
+        "Setel kuantitasnya menjadi 0 di field keranjang.",
+        "Tekan “Konfirmasi pembayaran”.",
+      ],
+      expected: "Kuantitas ditolak sebelum transaksi ditulis.",
+      actual:
+        "Transaksi bertotal 0 tertulis di catatan; diperbaiki dengan membatasi input minimal 1 dan diverifikasi lewat run retest TS-04.",
+    },
+    "DEF-02": {
+      title:
+        "Produk terarsip masih muncul di pencarian sampai halaman dimuat ulang",
+      steps: [
+        "Arsipkan produk yang sedang tampil di katalog.",
+        "Kembali ke katalog tanpa memuat ulang.",
+        "Cari nama produk tersebut.",
+      ],
+      expected: "Produk terarsip langsung hilang dari hasil.",
+      actual:
+        "Cache daftar masih menyajikan item terarsip; diperbaiki dengan membatalkan cache katalog saat arsip, lalu di-retest.",
+    },
+    "DEF-03": {
+      title: "Total keranjang mengabaikan diskon setelah kuantitas diubah",
+      steps: [
+        "Terapkan diskon keranjang 10%.",
+        "Ubah kuantitas item mana pun.",
+        "Bandingkan total dengan perhitungan manual.",
+      ],
+      expected: "Diskon diterapkan ulang pada subtotal baru.",
+      actual:
+        "Subtotal berdiskon dihitung sekali dan tidak dihitung ulang. Dilaporkan dengan perhitungannya, diteruskan ke developer, menunggu build untuk di-retest.",
+    },
+    "DEF-04": {
+      title: "Kolom telepon menerima huruf di keyboard ponsel",
+      steps: [
+        "Buka checkout pada 390×844.",
+        "Fokuskan field telepon.",
+        "Ketik “abc123”.",
+      ],
+      expected: "Huruf ditolak atau dibuang sebelum disimpan.",
+      actual:
+        "Nilai tersimpan sebagai “abc123”; diperbaiki dengan input mask, diverifikasi di viewport ponsel Chrome dan Firefox.",
+    },
+    "DEF-05": {
+      title:
+        "Gambar produk melebihi batas ukuran tetap diterima dan merusak kartu",
+      steps: [
+        "Mulai produk baru dan lampirkan gambar 4 MB.",
+        "Simpan produk.",
+        "Buka katalog dan periksa kartunya.",
+      ],
+      expected:
+        "Unggahan ditolak di atas 2 MB dengan pesan di samping field berkas.",
+      actual:
+        "Gambar diterima dan kartu meregang jadi tiga kali tingginya; diperbaiki dengan menegakkan batas di sisi klien dan di-retest di ketiga browser.",
+    },
+    "DEF-06": {
+      title: "Transaksi hari ini hilang dari filter tanggal",
+      steps: [
+        "Selesaikan checkout hari ini.",
+        "Buka catatan transaksi dan saring dari hari ini ke hari ini.",
+        "Bandingkan daftarnya dengan yang tanpa filter.",
+      ],
+      expected: "Catatan hari ini ikut masuk hasil filter.",
+      actual:
+        "Filter membandingkan terhadap tengah malam, sehingga hari berjalan terbuang. Dicatat dengan daftar hasil ekspektasi dan aktual; masih terbuka.",
+    },
+  } as Record<string, QaCaseCopyId>,
+  severity: {
+    critical: {
+      label: "Kritis",
+      detail: "Alur inti terblokir atau data tersimpan dengan nilai salah.",
+    },
+    major: {
+      label: "Mayor",
+      detail:
+        "Alur selesai tetapi hasilnya salah, atau sebuah fitur tidak dapat dijangkau.",
+    },
+    minor: {
+      label: "Minor",
+      detail: "Kosmetik, teks, atau kasus tepi yang punya jalan pintas jelas.",
+    },
+  } as Record<string, { label: string; detail: string }>,
+};
+
+/** Indonesian labels for the QA project's static furniture. */
+export const qaCopyLabelsId = {
+  environment:
+    "Windows 11 · Chrome 128, Firefox 129, Edge 128. Pemeriksaan responsif memakai device toolbar Chrome DevTools pada 390×844, 768×1024, dan 1440×900.",
+  scopeIn: [
+    "Login, sesi kedaluwarsa, dan logout pada akun demo POS.",
+    "Manajemen produk, pencarian katalog, dan checkout tiga langkah.",
+    "Aritmetika keranjang: batas kuantitas, diskon, dan batas stok.",
+    "Catatan transaksi dan nominal yang benar-benar ditagih.",
+    "Validasi input dan teks galat di setiap formulir.",
+  ],
+  scopeOut: [
+    "Pengujian beban, stres, dan performa — tidak ada alat uji dalam cakupan project ini.",
+    "Pengujian penetrasi dan tinjauan keamanan apa pun.",
+    "Kredensial payment gateway live; checkout hanya diuji dalam mode demo.",
+    "Aplikasi native iOS dan Android; FIRELLE dikirim sebagai build web.",
+  ],
+  tools: [
+    "Matriks test case (Google Sheets)",
+    "Log defect di papan bergaya Jira",
+    "Chrome DevTools",
+    "Postman untuk smoke check API",
+    "Rekaman layar per defect",
+    "Catatan ringkasan rilis",
+  ],
 };

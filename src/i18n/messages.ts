@@ -22,11 +22,6 @@ export const en = {
 
   "nav.primary": "Primary",
   "nav.footer": "Footer",
-  "nav.works": "Works",
-  "nav.systems": "Systems",
-  "nav.skills": "Skills",
-  "nav.gallery": "Gallery",
-  "nav.contact": "Contact",
 
   "hero.titleLead": "Turning",
   "hero.titleAccent": "Complex Workflows & Data",
@@ -52,11 +47,11 @@ export const en = {
   "home.worksTitleLead": "Systems shipped for real",
   "home.worksTitleAccent": " constraints",
   "home.worksDesc":
-    "Six builds spanning interface design and AI data quality, decision-support algorithms, online storefronts, point-of-sale operations, internal HRIS workflows and real-time WebRTC media. Each one carries a measurable outcome, not just a screenshot.",
+    "Seven builds spanning interface design and AI data quality, decision-support algorithms, online storefronts, point-of-sale operations, internal HRIS workflows, real-time WebRTC media and a manual QA testing project. Each one carries a measurable outcome, not just a screenshot.",
   "home.systemsEyebrow": "How I work",
   "home.systemsTitle": "Reusable systems, not one-off screens",
   "home.systemsDesc":
-    "The patterns that repeat across the six builds: an auditable ranking pipeline, a three-step buying path, store operations that keep transactions in one place, a ground-truth loop that keeps AI models honest, scan-to-verify admin flows, and a synchronised real-time capture stack.",
+    "The patterns that repeat across the seven builds: an auditable defect loop, test cases written before the run, an auditable ranking pipeline, a three-step buying path, store operations that keep transactions in one place, a ground-truth loop that keeps AI models honest, scan-to-verify admin flows, and a synchronised real-time capture stack.",
   "home.skillsEyebrow": "Zero-gravity skills arena",
   "home.skillsTitle": "Drag, fling, or switch off gravity",
   "home.skillsDesc":
@@ -73,6 +68,7 @@ export const en = {
   "projects.frontend": "Front-End & UI/UX",
   "projects.data": "Data & Algorithms",
   "projects.store": "Store & POS",
+  "projects.qa": "QA & Testing",
   "projects.density": "Card density",
   "projects.bento": "Bento",
   "projects.rows": "Rows",
@@ -81,6 +77,51 @@ export const en = {
   "projects.liveDemo": "Live demo",
   "projects.openLive":
     "Open the live {title} build (opens in a new tab)",
+
+  "qa.eyebrow": "Manual QA Testing project",
+  "qa.metrics": "Test run at a glance",
+  "qa.passRate": "Pass rate",
+  "qa.metricsNote":
+    "7 cases failed on the first run; 9 defects were logged because one failing case can surface more than one. All 54 cases were re-run after the fixes.",
+  "qa.process": "Testing workflow",
+  "qa.processHint": "Requirement to sign-off, in the order it runs",
+  "qa.scenarios": "Test scenarios",
+  "qa.scenariosHint": "54 cases across 6 functional areas",
+  "qa.cases": "Sample test cases",
+  "qa.casesHint": "Executed as written, with actual vs expected",
+  "qa.casePre": "Preconditions",
+  "qa.caseSteps": "Steps",
+  "qa.caseExpected": "Expected",
+  "qa.caseActual": "Actual",
+  "qa.defects": "Defect log",
+  "qa.defectsHint":
+    "6 of 9 shown · severity and priority are set separately",
+  "qa.defectSteps": "Steps to reproduce",
+  "qa.environment": "Environment",
+  "qa.scopeIn": "In scope",
+  "qa.scopeOut": "Out of scope",
+  "qa.tools": "Tooling",
+  "qa.severityLegend": "Severity scale",
+  "qa.caseCount": "{count} cases",
+  "qa.priority": "Priority",
+  "qa.priorityHigh": "High",
+  "qa.priorityMedium": "Medium",
+  "qa.priorityLow": "Low",
+  "qa.openRepository": "Open test artefacts",
+  "qa.openQaProject": "Open the QA project",
+  "qa.openLiveBuild": "View the tested build",
+  "qa.moreArtefacts":
+    "The full 54-case matrix and defect export live in the QA repository.",
+  "qa.severityCritical": "Critical",
+  "qa.severityMajor": "Major",
+  "qa.severityMinor": "Minor",
+  "qa.statusFixed": "Fixed",
+  "qa.statusRetested": "Retested",
+  "qa.statusOpen": "Open",
+  "qa.resultPass": "Pass",
+  "qa.resultPartial": "Partial",
+  "qa.resultBlocked": "Blocked",
+  "qa.backToPortfolio": "Back to portfolio",
 
   "systems.verified": "Verified credentials",
   "systems.pipeline": "pipeline",
@@ -115,7 +156,7 @@ export const en = {
     "Event identities, interface drafts, design-system sheets and data visuals from committee work, an internship and personal experiments. No case studies, no campaign numbers — just the frames worth keeping.",
 
   "contact.heading": "Let's build something with zero friction.",
-  "contact.sub": "Open to Front-End & UI/UX roles. Email is fastest.",
+  "contact.sub": "Open to QA Manual Testing and Front-End roles. Email is fastest.",
   "contact.email": "Email",
   "contact.phone": "Phone",
   "contact.copy": "Copy",
@@ -133,6 +174,7 @@ export const en = {
   "resume.committees": "Committees & Training",
   "resume.credentials": "Certifications",
   "resume.gpa": "GPA",
+  "resume.coursework": "Relevant coursework",
 
   "meta.home.title": "Firli Satriya Putri — Applied Informatics Engineer",
   "meta.home.desc":
@@ -143,6 +185,9 @@ export const en = {
   "meta.resume.title": "Résumé · Firli Satriya Putri",
   "meta.resume.desc":
     "Curriculum vitae for Firli Satriya Putri — Applied Informatics Engineer & BNSP Certified Associate Data Scientist.",
+  "meta.qa.title": "QA Manual Testing · Firli Satriya Putri",
+  "meta.qa.desc":
+    "Manual QA testing project for Firli Satriya Putri — test scenarios, 54 executed test cases, defect log and regression summary for the FIRELLE POS build.",
 
   "terminal.openAria": "Open developer terminal",
   "terminal.title": "Firli Satriya interactive developer terminal",
@@ -214,11 +259,6 @@ export const id: Record<MessageKey, string> = {
 
   "nav.primary": "Utama",
   "nav.footer": "Footer",
-  "nav.works": "Karya",
-  "nav.systems": "Sistem",
-  "nav.skills": "Keahlian",
-  "nav.gallery": "Galeri",
-  "nav.contact": "Kontak",
 
   "hero.titleLead": "Mengubah",
   "hero.titleAccent": "Alur Kerja & Data yang Rumit",
@@ -244,11 +284,11 @@ export const id: Record<MessageKey, string> = {
   "home.worksTitleLead": "Sistem yang dikirim untuk",
   "home.worksTitleAccent": " kebutuhan nyata",
   "home.worksDesc":
-    "Enam karya yang mencakup desain antarmuka dan kualitas data AI, algoritma pendukung keputusan, etalase online, operasi point-of-sale, alur HRIS internal, dan media WebRTC real-time. Masing-masing membawa hasil yang terukur, bukan sekadar tangkapan layar.",
+    "Tujuh karya yang mencakup desain antarmuka dan kualitas data AI, algoritma pendukung keputusan, etalase online, operasi point-of-sale, alur HRIS internal, media WebRTC real-time, dan project QA manual testing. Masing-masing membawa hasil yang terukur, bukan sekadar tangkapan layar.",
   "home.systemsEyebrow": "Cara saya bekerja",
   "home.systemsTitle": "Sistem yang bisa dipakai ulang, bukan layar sekali pakai",
   "home.systemsDesc":
-    "Pola yang berulang di enam karya: pipeline peringkat yang dapat diaudit, alur pembelian tiga langkah, operasi toko yang menyatukan transaksi, loop ground truth yang menjaga model AI tetap jujur, alur admin scan-to-verify, dan stack capture real-time yang tersinkron.",
+    "Pola yang berulang di tujuh karya: loop defect yang dapat diaudit, test case yang ditulis sebelum run, pipeline peringkat yang dapat diaudit, alur pembelian tiga langkah, operasi toko yang menyatukan transaksi, loop ground truth yang menjaga model AI tetap jujur, alur admin scan-to-verify, dan stack capture real-time yang tersinkron.",
   "home.skillsEyebrow": "Arena keahlian tanpa gravitasi",
   "home.skillsTitle": "Seret, lempar, atau matikan gravitasi",
   "home.skillsDesc":
@@ -265,6 +305,7 @@ export const id: Record<MessageKey, string> = {
   "projects.frontend": "Front-End & UI/UX",
   "projects.data": "Data & Algoritma",
   "projects.store": "Toko & POS",
+  "projects.qa": "QA & Testing",
   "projects.density": "Kerapatan kartu",
   "projects.bento": "Bento",
   "projects.rows": "Baris",
@@ -273,6 +314,51 @@ export const id: Record<MessageKey, string> = {
   "projects.liveDemo": "Demo langsung",
   "projects.openLive":
     "Buka demo langsung {title} (terbuka di tab baru)",
+
+  "qa.eyebrow": "Project QA Manual Testing",
+  "qa.metrics": "Ringkasan hasil pengujian",
+  "qa.passRate": "Pass rate",
+  "qa.metricsNote":
+    "7 kasus gagal pada run pertama; 9 defect dicatat karena satu kasus gagal bisa memunculkan lebih dari satu defect. Seluruh 54 kasus dijalankan ulang setelah perbaikan.",
+  "qa.process": "Alur pengujian",
+  "qa.processHint": "Dari requirement sampai sign-off, sesuai urutan eksekusinya",
+  "qa.scenarios": "Skenario pengujian",
+  "qa.scenariosHint": "54 kasus di 6 area fungsional",
+  "qa.cases": "Contoh test case",
+  "qa.casesHint": "Dijalankan sesuai naskah, dengan aktual versus ekspektasi",
+  "qa.casePre": "Precondition",
+  "qa.caseSteps": "Langkah",
+  "qa.caseExpected": "Ekspektasi",
+  "qa.caseActual": "Aktual",
+  "qa.defects": "Log defect",
+  "qa.defectsHint":
+    "6 dari 9 ditampilkan · severity dan priority ditetapkan terpisah",
+  "qa.defectSteps": "Langkah reproduksi",
+  "qa.environment": "Lingkungan uji",
+  "qa.scopeIn": "Dalam cakupan",
+  "qa.scopeOut": "Di luar cakupan",
+  "qa.tools": "Perangkat",
+  "qa.severityLegend": "Skala severity",
+  "qa.caseCount": "{count} kasus",
+  "qa.priority": "Priority",
+  "qa.priorityHigh": "Tinggi",
+  "qa.priorityMedium": "Sedang",
+  "qa.priorityLow": "Rendah",
+  "qa.openRepository": "Buka artefak pengujian",
+  "qa.openQaProject": "Buka project QA",
+  "qa.openLiveBuild": "Lihat build yang diuji",
+  "qa.moreArtefacts":
+    "Matriks lengkap 54 kasus dan ekspor defect tersedia di repositori QA.",
+  "qa.severityCritical": "Kritis",
+  "qa.severityMajor": "Mayor",
+  "qa.severityMinor": "Minor",
+  "qa.statusFixed": "Diperbaiki",
+  "qa.statusRetested": "Di-retest",
+  "qa.statusOpen": "Terbuka",
+  "qa.resultPass": "Lulus",
+  "qa.resultPartial": "Sebagian",
+  "qa.resultBlocked": "Terblokir",
+  "qa.backToPortfolio": "Kembali ke portofolio",
 
   "systems.verified": "Kredensial terverifikasi",
   "systems.pipeline": "alur",
@@ -307,7 +393,7 @@ export const id: Record<MessageKey, string> = {
     "Identitas acara, draf antarmuka, lembar design system, dan visual data dari kepanitiaan, magang, dan eksperimen pribadi. Tanpa studi kasus dan tanpa angka kampanye — hanya bingkai yang layak disimpan.",
 
   "contact.heading": "Mari bangun sesuatu tanpa friksi.",
-  "contact.sub": "Terbuka untuk peran Front-End & UI/UX. Email paling cepat.",
+  "contact.sub": "Terbuka untuk peran QA Manual Testing dan Front-End. Email paling cepat.",
   "contact.email": "Email",
   "contact.phone": "Telepon",
   "contact.copy": "Salin",
@@ -325,6 +411,7 @@ export const id: Record<MessageKey, string> = {
   "resume.committees": "Kepanitiaan & Pelatihan",
   "resume.credentials": "Sertifikasi",
   "resume.gpa": "IPK",
+  "resume.coursework": "Mata kuliah relevan",
 
   "meta.home.title": "Firli Satriya Putri — Engineer Informatika Terapan",
   "meta.home.desc":
@@ -335,6 +422,9 @@ export const id: Record<MessageKey, string> = {
   "meta.resume.title": "Resume · Firli Satriya Putri",
   "meta.resume.desc":
     "Curriculum vitae Firli Satriya Putri — Engineer Informatika Terapan & Data Scientist Associate Bersertifikat BNSP.",
+  "meta.qa.title": "QA Manual Testing · Firli Satriya Putri",
+  "meta.qa.desc":
+    "Project QA manual testing Firli Satriya Putri — skenario pengujian, 54 test case yang dieksekusi, log defect, dan ringkasan regresi untuk build FIRELLE POS.",
 
   "terminal.openAria": "Buka terminal developer",
   "terminal.title": "Terminal developer interaktif Firli Satriya",

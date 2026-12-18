@@ -20,6 +20,7 @@ const PAGE_META_KEYS: Record<
   "/": { title: "meta.home.title", description: "meta.home.desc" },
   "/gallery": { title: "meta.gallery.title", description: "meta.gallery.desc" },
   "/resume": { title: "meta.resume.title", description: "meta.resume.desc" },
+  "/qa": { title: "meta.qa.title", description: "meta.qa.desc" },
 };
 
 export function SiteLayout() {

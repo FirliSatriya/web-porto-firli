@@ -5,9 +5,14 @@ export const profile = {
   credential: "S.Tr.Kom.",
   title:
     "Applied Informatics Engineer & BNSP Certified Associate Data Scientist",
-  /** Header line on the résumé; matches the ATS PDF, not the site positioning. */
-  resumeTitle: "UI/UX Designer | Front-End Developer | AI Data Operations",
-  availability: "Available for Front-End & UI/UX Roles",
+  /**
+   * Header line on the résumé. QA-first so a QA screener sees the role in the
+   * first line; keep it short — three roles did not fit one line.
+   */
+  resumeTitle: "Quality Assurance & Fullstack Developer",
+  /** QA-targeted header line, used by the QA manual testing project at /qa. */
+  qaTitle: "QA Manual Tester | Functional & Regression Testing | Defect Documentation",
+  availability: "Available for QA Manual Testing & Front-End Roles",
   headline: "Turning Complex Workflows & Data into Effortless Interfaces",
   bio: "Hi, I'm Firli Satriya Putri, S.Tr.Kom. Applied Informatics graduate from Universitas Airlangga and BNSP-Certified Associate Data Scientist. Experienced in revamping enterprise HRIS interfaces and shipping new features at BASARNAS, as well as contributing to UI/UX design and data quality operations at Telkom Indonesia.",
   /** ATS professional summary. Mirrors the PDF so the web résumé cannot drift. */
@@ -23,8 +28,17 @@ export const profile = {
   location: "Surabaya, Indonesia",
   university: "Universitas Airlangga",
   degree: "Bachelor of Applied Informatics Engineering",
+  /**
+   * QA-targeted summary. Mirrors the manual-testing project, so the same
+   * wording is used on /qa and in the printed PDF.
+   */
+  qaSummary:
+    "Applied Informatics graduate from Universitas Airlangga (S.Tr.Kom, GPA 3.43/4.00) with hands-on quality work on web applications and AI systems. Completed Software Testing coursework covering SDLC/STLC, test scenario and test case design, and defect reporting; validated OCR and CCTV model output against manual benchmarks at Telkom Indonesia; and manually verified the QR attendance and leave-request features before handoff at BASARNAS. Documents reproducible defects with severity and priority, retests fixes, then re-runs the regression suite before calling a build done.",
   gpa: "3.43 / 4.00",
   educationPeriod: "2022 – 2026",
+  /** Named so a QA screener can see the testing coursework without guessing. */
+  coursework:
+    "Software Testing (manual testing — test scenario & test case design, STLC, defect reporting) · Software Engineering · Database Systems · Human-Computer Interaction",
   languages: [
     "Bahasa Indonesia (Native)",
     "English (Intermediate — Professional Working Proficiency)",
@@ -37,6 +51,23 @@ export const profile = {
  * files.
  */
 export const resumePdfHref = "/cv/firli-satriya-putri-cv.pdf";
+
+/**
+ * The QA project's artefacts (test matrix, defect export) live in a public
+ * repository so a recruiter can check the work instead of taking the page's
+ * word for it.
+ *
+ * Set to `null` while the repository is unpublished — `/qa` hides its "Open
+ * test artefacts" button on a null value instead of linking to a 404. Put the
+ * URL back here once the repo exists and the button returns on its own.
+ */
+export const qaRepositoryHref: string | null = null;
+
+/**
+ * Internal route to the manual QA testing project. Not in the nav bar and not
+ * linked from the project card — it is reached from the resume's QA button.
+ */
+export const qaPageHref = "/qa";
 
 export const navLinks = [
   // Root-relative so the same list works from /gallery and /resume, not just
@@ -282,9 +313,47 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "qa-manual-testing",
+    index: "07",
+    title: "QA Manual Testing — FIRELLE POS",
+    org: "Self-directed QA Portfolio",
+    tagline: "Test plan, 54 test cases and 9 defects against a live POS",
+    summary:
+      "A manual QA testing project built on FIRELLE, the boutique point-of-sale system I shipped and still run the live demo for. Requirements were broken into test scenarios, executed case by case in Chrome, Firefox and Edge, and every failure was logged with reproduction steps, severity and priority before being retested after the fix and swept into a regression pass.",
+    role: "QA Manual Tester",
+    year: "2026",
+    tone: "high",
+    tags: ["Manual Testing", "Test Case Design", "Regression Testing"],
+    stack: ["Test Case Design", "Jira-Style Defect Logging", "Regression Checklist"],
+    metrics: [
+      { label: "Test cases", value: "54" },
+      { label: "Defects logged", value: "9" },
+      { label: "Pass rate", value: "87%" },
+    ],
+    cover: {
+      src: "/projects/qa-testing.svg",
+      alt: "Cover artwork for the manual QA testing project: a test case matrix with pass and fail results beside a dark defect card labelled DEF-01 with a critical severity tag.",
+    },
+    resume: {
+      section: "project",
+      period: "2026",
+      bullets: [
+        "Wrote a test plan and 54 manual test cases across 6 functional areas of a live point-of-sale system.",
+        "Logged 9 defects with reproduction steps, severity and priority, then retested each fix and ran the regression suite before sign-off.",
+        "Reported a summary with pass rate, defect density and open-risk notes per release.",
+      ],
+    },
+  },
 ];
 
-export type SkillGroupId = "frontend" | "uiux" | "data" | "database" | "cert";
+export type SkillGroupId =
+  | "qa"
+  | "frontend"
+  | "uiux"
+  | "data"
+  | "database"
+  | "cert";
 
 export const skillGroups: {
   id: SkillGroupId;
@@ -293,6 +362,26 @@ export const skillGroups: {
   blurb: string;
   skills: string[];
 }[] = [
+    {
+      id: "qa",
+      label: "QA & Testing",
+      tone: "high",
+      blurb: "Manual testing that ends in an auditable defect trail",
+      skills: [
+        "Manual Testing",
+        "Test Scenario & Test Case Design",
+        "Functional Testing",
+        "Regression Testing",
+        "Retesting & Bug Verification",
+        "Black-Box Testing",
+        "Boundary Value & Equivalence Partitioning",
+        "Bug Reporting · Severity & Priority",
+        "SDLC & STLC",
+        "Jira",
+        "Postman (API smoke test)",
+        "Chrome DevTools",
+      ],
+    },
     {
       id: "frontend",
       label: "Front-End",
@@ -352,6 +441,20 @@ export const skillGroups: {
   ];
 
 export const systems = [
+  {
+    title: "Auditable defect loop",
+    detail:
+      "Every defect carries reproduction steps, expected versus actual, severity and priority. A fix only closes after a retest, and the full 54-case suite is swept again before the build is called done.",
+    tone: "high" as Tone,
+    icon: "defect",
+  },
+  {
+    title: "Test case before test run",
+    detail:
+      "Requirements are broken into scenarios first, then into cases with explicit preconditions. Boundary and negative cases are written next to the happy path, so a passing run means something.",
+    tone: "mid" as Tone,
+    icon: "testcase",
+  },
   {
     title: "Auditable AHP → SAW ranking",
     detail:
